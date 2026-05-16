@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Incident Review Deck</title>
+    <style>
+      /* CSS-переменные для удобного управления цветами */
+      :root {
+        --bg-body: #0a0a0a;
+        --bg-slide: #000;
+        --bg-video: #050505;
+        --accent: #e11d48;
+        --text-main: #ffffff;
+        --text-muted: #666666;
+        --border-color: #1a1a1a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-body);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5vh; /* Адаптивный отступ между слайдами */
+        padding: 5vh 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-main);
+      }
+
+      /* Контейнер слайда теперь подстраивается под экран, сохраняя пропорции 16:9 */
+      .slide-container {
+        width: 100%;
+        max-width: 1280px;
+        aspect-ratio: 16 / 9;
+        background-color: var(--bg-slide);
+        border-radius: 12px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        /* Минимальная высота для очень узких экранов (мобильных телефонов) */
+        min-height: 400px;
+      }
+
+      /* Адаптивная типографика с помощью функции clamp() */
+      h1 {
+        font-size: clamp(36px, 6vw, 80px);
+        text-transform: uppercase;
+        text-align: center;
+        letter-spacing: -1px;
+        line-height: 1.1;
+        padding: 0 20px;
+      }
+
+      h1 span {
+        color: var(--accent);
+      }
+
+      .subtitle {
+        margin-top: 20px;
+        color: var(--text-muted);
+        letter-spacing: clamp(2px, 0.5vw, 5px);
+        font-size: clamp(12px, 1.5vw, 16px);
+        text-align: center;
+        padding: 0 20px;
+      }
+
+      /* Шапка слайда (теги и даты) */
+      .slide-header {
+        position: absolute;
+        top: clamp(15px, 3vw, 40px);
+        left: clamp(15px, 3vw, 40px);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        z-index: 10;
+      }
+
+      .slide-header .tag {
+        background: var(--accent);
+        color: var(--text-main);
+        padding: 6px 12px;
+        font-size: clamp(10px, 1.2vw, 14px);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+      }
+
+      .slide-header .title-text {
+        font-size: clamp(12px, 1.5vw, 16px);
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        /* Скрываем длинный текст на мобилках, чтобы не перекрывал видео */
+        display: block;
+      }
+
+      /* Контейнер для видео */
+      .video-container {
+        width: 85%;
+        aspect-ratio: 16 / 9;
+        background: var(--bg-video);
+        border: 1px solid #222;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        z-index: 5;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background-color: #000;
+        outline: none;
+      }
+
+      .footer-info {
+        position: absolute;
+        bottom: clamp(15px, 3vw, 40px);
+        font-size: clamp(10px, 1vw, 14px);
+        color: #444;
+        letter-spacing: 2px;
+        text-align: center;
+        width: 100%;
+      }
+
+      /* Медиа-запрос для мобильных устройств (телефоны вертикально) */
+      @media (max-width: 768px) {
+        body {
+          padding: 2vh 10px;
+          gap: 3vh;
+        }
+        .slide-container {
+          aspect-ratio: auto;
+          padding: 60px 0; /* Даем место сверху и снизу */
+        }
+        .video-container {
+          width: 95%; /* Видео на всю ширину мобильного экрана */
+        }
+        .slide-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 5px;
+        }
+        .slide-header .title-text {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ТИТУЛЬНЫЙ СЛАЙД -->
+    <div class="slide-container">
+      <h1>ОБЗОР<br /><span>ИНЦИДЕНТОВ</span></h1>
+      <p class="subtitle">ВИДЕОФИКСАЦИЯ НАРУШЕНИЙ ЭТИКИ</p>
+    </div>
+
+    <!-- СЛАЙДЫ С ВИДЕО -->
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 01</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="1.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 02</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="2.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 03</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="3.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 04</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="4.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 05</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="5.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 06</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="6.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 07</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="7.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 08</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="8.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="slide-container">
+      <div class="slide-header">
+        <div class="tag">Эпизод 09</div>
+        <div class="title-text">Запись из базы данных</div>
+      </div>
+      <div class="video-container">
+        <video controls>
+          <source src="9.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <!-- ФИНАЛЬНЫЙ СЛАЙД -->
+    <div class="slide-container">
+      <h1>ОБЗОР<br /><span>ЗАВЕРШЕН</span></h1>
+      <div class="footer-info">ДЛЯ ВНУТРЕННЕГО ПОЛЬЗОВАНИЯ СБ</div>
+    </div>
+  </body>
+</html>
